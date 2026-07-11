@@ -4,36 +4,1779 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Praise Assembly Announcements & Events</title>
-
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=Roboto+Serif:opsz,wght@8..144,700;8..144,800;8..144,900&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --praise-blue: #182D90;
+      --covenant-navy: #0B1B4D;
+      --kingdom-gold: #FFC72C;
+      --altar-cream: #F9F7F2;
+      --stone-gray: #2B2B2B;
+      --ash-gray: #D1D1D1;
+      --soft-gray: #eef0f4;
+      --brick-rose: #9E3E3E;
+      --white: #ffffff;
+      --shadow-soft: 0 8px 22px rgba(11, 27, 77, 0.12);
+      --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     html,
     body {
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #F9F7F2;
+      min-height: 100%;
+      font-family: 'Roboto', Arial, sans-serif;
+      background: transparent;
+      color: var(--stone-gray);
     }
 
-    iframe {
+    body {
+      padding: 12px;
+    }
+
+    .pass-shell {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--altar-cream);
+      border: 1px solid rgba(11, 27, 77, 0.10);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .view-header {
+      background: linear-gradient(135deg, var(--covenant-navy), var(--praise-blue));
+      color: var(--altar-cream);
+      padding: 18px 20px 16px;
+      text-align: center;
+      position: relative;
+    }
+
+    .view-kicker {
+      margin: 0 0 2px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--kingdom-gold);
+    }
+
+    .view-title {
+      margin: 0;
+      font-family: 'Roboto Serif', Georgia, serif;
+      font-size: clamp(1.35rem, 4.1vw, 2rem);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .view-helper {
+      margin: 8px auto 0;
+      max-width: 620px;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      color: rgba(249, 247, 242, 0.92);
+    }
+
+    .view-switch {
+      margin-top: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--kingdom-gold);
+      background: transparent;
+      border: none;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 3px 6px;
+    }
+
+    .view-switch:focus-visible,
+    .card:focus-visible,
+    .pager-btn:focus-visible,
+    .close-icon-btn:focus-visible,
+    .qr-link:focus-visible {
+      outline: 3px solid var(--kingdom-gold);
+      outline-offset: 3px;
+    }
+
+    .content-panel {
+      display: none;
+      padding: 16px;
+      background:
+        radial-gradient(circle at top left, rgba(255, 199, 44, 0.10), transparent 34%),
+        var(--altar-cream);
+    }
+
+    .content-panel.active {
       display: block;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .card {
+      width: 100%;
+      min-height: 96px;
+      height: 96px;
+      display: grid;
+      grid-template-columns: 7px 1fr;
+      align-items: stretch;
+      padding: 0;
+      border: 1px solid rgba(11, 27, 77, 0.10);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: 0 4px 12px rgba(11, 27, 77, 0.08);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card.event-card {
+      grid-template-columns: 7px 64px 1fr;
+      gap: 0;
+      align-items: stretch;
+      height: 96px;
+      min-height: 96px;
+      border: 1px solid rgba(11, 27, 77, 0.10);
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 4px 12px rgba(11, 27, 77, 0.08);
+    }
+
+    .card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(11, 27, 77, 0.14);
+    }
+
+    .card.event-card:hover {
+      box-shadow: 0 8px 18px rgba(11, 27, 77, 0.14);
+    }
+
+    .card-rail {
+      background: var(--ash-gray);
+    }
+
+    .card.high .card-rail {
+      background: var(--kingdom-gold);
+    }
+
+    .card.important .card-rail {
+      background: var(--praise-blue);
+    }
+
+    .card.event .card-rail {
+      background: var(--praise-blue);
+    }
+
+    .event-date-box {
+      width: 58px;
+      height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      background: var(--praise-blue);
+      color: var(--white);
+      box-shadow: 0 2px 4px rgba(11, 27, 77, 0.22);
+      text-transform: uppercase;
+      flex: 0 0 auto;
+      align-self: center;
+      justify-self: center;
+    }
+
+    .event-month {
+      font-size: 0.7rem;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .event-day {
+      margin-top: 2px;
+      font-size: 1.55rem;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .event-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 11px 14px 10px 8px;
+    }
+
+    .event-title {
+      margin: 0;
+      color: var(--stone-gray);
+      font-size: 1rem;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .event-time {
+      margin: 5px 0 0;
+      color: var(--covenant-navy);
+      opacity: 0.72;
+      font-size: 0.86rem;
+      line-height: 1.15;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-body {
+      min-width: 0;
+      padding: 11px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      margin: 0;
+      color: var(--covenant-navy);
+      font-size: 1rem;
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .priority-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 199, 44, 0.24);
+      color: var(--covenant-navy);
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .card-meta {
+      margin: 6px 0 0;
+      color: #586074;
+      font-size: 0.85rem;
+      line-height: 1.25;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-affordance {
+      margin: 5px 0 0;
+      color: var(--praise-blue);
+      font-size: 0.78rem;
+      line-height: 1;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card.filler .card-rail {
+      background: rgba(24, 45, 144, 0.25);
+    }
+
+    .card.filler {
+      background: rgba(255, 255, 255, 0.72);
+   }
+
+    .card.filler .card-title {
+      color: var(--covenant-navy);
+   }
+
+   .card.filler .card-affordance {
+      color: rgba(24, 45, 144, 0.72);
+   }
+
+    .pager {
+      min-height: 46px;
+      margin-top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pager-status {
+      flex: 1;
+      text-align: center;
+      color: var(--covenant-navy);
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+
+    .pager-btn {
+      width: 104px;
+      min-height: 38px;
+      border: 1px solid rgba(24, 45, 144, 0.25);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--praise-blue);
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .pager-btn:hover:not(:disabled) {
+      background: var(--praise-blue);
+      color: var(--altar-cream);
+    }
+
+    .pager-btn:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+
+    .empty-state {
+      min-height: 306px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px dashed rgba(11, 27, 77, 0.22);
+      background: rgba(255, 255, 255, 0.70);
+      color: var(--covenant-navy);
+      text-align: center;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
       width: 100%;
       height: 100%;
-      border: 0;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      background: #F9F7F2;
+      background: rgba(11, 27, 77, 0.78);
+      backdrop-filter: blur(4px);
+      padding: 14px;
+      overflow: auto;
     }
+
+    .modal-overlay.open {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+    .modal-content {
+  width: min(94vw, 520px);
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  background: var(--white);
+  color: var(--stone-gray);
+  border-radius: 24px;
+  box-shadow: var(--shadow-modal);
+  animation: modalIn 0.18s ease-out;
+  margin-top: 18px;
+}
+
+    @keyframes modalIn {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: flex-end;
+      padding: 10px 12px 0;
+      background: var(--white);
+      border-radius: 24px 24px 0 0;
+    }
+
+    .close-icon-btn {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 999px;
+      background: rgba(11, 27, 77, 0.06);
+      color: var(--covenant-navy);
+      font-size: 1.85rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 4px 22px 24px;
+    }
+
+    .modal-title {
+      margin: 0 0 16px;
+      color: var(--covenant-navy);
+      font-family: 'Roboto Serif', Georgia, serif;
+      font-size: clamp(1.25rem, 4.4vw, 1.75rem);
+      line-height: 1.14;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      text-align: center;
+    }
+
+    .modal-row {
+      display: none;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 10px 0;
+      border-top: 1px solid rgba(11, 27, 77, 0.08);
+    }
+
+    .modal-row.visible {
+      display: grid;
+    }
+
+    .row-icon {
+      color: var(--praise-blue);
+      font-size: 1rem;
+      padding-top: 1px;
+      text-align: center;
+    }
+
+    .row-content {
+      min-width: 0;
+      color: var(--stone-gray);
+      font-size: 0.96rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .row-content strong {
+      color: var(--covenant-navy);
+    }
+
+    .qr-section {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 199, 44, 0.16), rgba(24, 45, 144, 0.06));
+      border: 1px solid rgba(24, 45, 144, 0.16);
+      text-align: center;
+    }
+
+    .qr-section.visible {
+      display: block;
+    }
+
+    .qr-helper-top {
+      margin: 0 0 10px;
+      color: var(--covenant-navy);
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .qr-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: var(--white);
+      padding: 8px;
+      box-shadow: 0 4px 12px rgba(11, 27, 77, 0.12);
+    }
+
+    .qr-link img {
+      display: block;
+      width: 168px;
+      height: 168px;
+      border-radius: 8px;
+    }
+
+    .qr-helper-bottom {
+      margin: 10px 0 0;
+      color: #586074;
+      font-size: 0.86rem;
+      line-height: 1.3;
+      font-weight: 800;
+    }
+
+    @media (min-width: 720px) {
+      body {
+        padding: 16px;
+      }
+
+      .content-panel {
+        padding: 18px;
+      }
+
+      .cards-grid {
+        gap: 12px;
+      }
+
+      .card {
+        height: 104px;
+        min-height: 104px;
+      }
+
+      .card-title {
+        font-size: 1.08rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 8px;
+      }
+
+      .view-header {
+        padding: 15px 14px 13px;
+      }
+
+      .view-helper,
+      .view-switch {
+        font-size: 0.88rem;
+      }
+
+      .content-panel {
+        padding: 12px;
+      }
+
+      .card {
+        height: 92px;
+        min-height: 92px;
+      }
+
+      .card-body {
+        padding: 9px 11px;
+      }
+
+      .card-title {
+        font-size: 0.94rem;
+      }
+
+      .card-meta {
+        font-size: 0.8rem;
+      }
+
+      .card-affordance {
+        font-size: 0.72rem;
+      }
+
+      .pager-btn {
+        width: 88px;
+        font-size: 0.8rem;
+      }
+
+      .modal-body {
+        padding: 2px 18px 20px;
+      }
+
+      .qr-link img {
+        width: 148px;
+        height: 148px;
+      }
+    }
+
+    .desktop-calendar-footer {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .desktop-calendar-footer {
+    display: grid;
+    grid-template-columns: 1fr 190px;
+    gap: 24px;
+    align-items: center;
+    margin: 10px 18px 22px;
+    padding: 24px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(11, 27, 77, 0.10);
+    box-shadow: 0 4px 12px rgba(11, 27, 77, 0.08);
+  }
+
+  .desktop-calendar-footer {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .desktop-calendar-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 14px 18px 24px;
+    padding: 24px 24px 22px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(11, 27, 77, 0.10);
+    box-shadow: 0 4px 12px rgba(11, 27, 77, 0.08);
+    text-align: center;
+  }
+
+  .calendar-footer-copy h2 {
+    margin: 0 0 8px;
+    color: var(--covenant-navy);
+    font-family: 'Roboto Serif', Georgia, serif;
+    font-size: 1.45rem;
+    line-height: 1.15;
+    font-weight: 700;
+  }
+
+  .calendar-footer-copy p {
+    margin: 0;
+    color: var(--stone-gray);
+    font-size: 1rem;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+
+  .calendar-qr-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 90px;
+  margin-top: 26px;
+}
+
+  .calendar-qr-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .calendar-qr-item img {
+  display: block;
+  width: 190px;
+  height: 190px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: 0 8px 20px rgba(11, 27, 77, 0.18);
+}
+
+  .calendar-qr-label {
+  margin-top: 12px;
+  color: var(--covenant-navy);
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+  .calendar-pc-link {
+    margin-top: 18px;
+    color: var(--praise-blue);
+    font-size: 0.98rem;
+    font-weight: 900;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .calendar-qr-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  text-decoration: none;
+}
+
+.calendar-qr-link:focus-visible {
+  outline: 3px solid var(--kingdom-gold);
+  outline-offset: 5px;
+}
+
+.calendar-qr-helper {
+  margin: 14px 0 0;
+  color: #586074;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  font-weight: 800;
+}
+
+.mobile-calendar-footer {
+  display: none;
+}
+
+.mobile-calendar-footer {
+  display: none;
+}
+
+@media (max-width: 719px) {
+  .mobile-calendar-footer.visible {
+    display: block;
+    margin: 12px 12px 18px;
+    padding: 18px 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(11, 27, 77, 0.10);
+    box-shadow: 0 4px 12px rgba(11, 27, 77, 0.08);
+    text-align: center;
+  }
+
+  .mobile-calendar-heading {
+    margin: 0 0 14px;
+    color: var(--covenant-navy);
+    font-family: 'Roboto Serif', Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    font-weight: 800;
+  }
+
+  .mobile-calendar-links {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .mobile-calendar-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: var(--praise-blue);
+    color: var(--altar-cream);
+    font-size: 0.92rem;
+    font-weight: 900;
+    text-decoration: none;
+    line-height: 1.2;
+  }
+
+  .mobile-calendar-link:focus-visible {
+    outline: 3px solid var(--kingdom-gold);
+    outline-offset: 3px;
+  }
+}
+}
   </style>
 </head>
-
 <body>
-  <iframe
-    src="https://script.google.com/macros/s/AKfycby0FPnsAQwTlZ7_dz17Vrcppz60A60MQGo5i5IkbnhSBwRcuEFGoHeKeAWO3eVrc9dixA/exec?page=iframe"
-    title="Praise Assembly Announcements & Events"
-    allowfullscreen>
-  </iframe>
+
+  <main class="pass-shell" aria-live="polite">
+    <header class="view-header">
+      <h1 id="view-title" class="view-title">Announcements</h1>
+      <p id="view-helper" class="view-helper">Stay up to date with what is happening at Praise Assembly.</p>
+      <button id="view-switch" class="view-switch" type="button" onclick="switchView()">
+        Click for Event Calendar <i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <section id="announcements-panel" class="content-panel active" aria-label="Announcements">
+      <div id="announcements-list" class="cards-grid"></div>
+      <nav class="pager" aria-label="Announcements pagination">
+        <button id="ann-prev" class="pager-btn" type="button" onclick="changePage('announcements', -1)">Previous</button>
+        <div id="ann-status" class="pager-status">Page 1 of 1</div>
+        <button id="ann-next" class="pager-btn" type="button" onclick="changePage('announcements', 1)">Next</button>
+      </nav>
+    </section>
+
+    <section id="calendar-panel" class="content-panel" aria-label="Event Calendar">
+      <div id="calendar-list" class="cards-grid"></div>
+      <nav class="pager" aria-label="Calendar pagination">
+        <button id="cal-prev" class="pager-btn" type="button" onclick="changePage('calendar', -1)">Previous</button>
+        <div id="cal-status" class="pager-status">Page 1 of 1</div>
+        <button id="cal-next" class="pager-btn" type="button" onclick="changePage('calendar', 1)">Next</button>
+      </nav>
+    </section>
+
+    <section class="desktop-calendar-footer">
+  <div class="calendar-footer-copy">
+    <h2>Stay up to date with all of Praise Assembly's Events</h2>
+    <p>Scan or select a QR code below with your mobile device.</p>
+  </div>
+
+  <div class="calendar-qr-row">
+  <div class="calendar-qr-item">
+    <a
+      id="calendar-ios-link"
+      class="calendar-qr-link"
+      href="#"
+      target="_blank"
+      rel="noopener"
+      aria-label="Open iPhone calendar subscription link">
+      <img id="calendar-ios-qr" src="" alt="QR code for iPhone calendar">
+    </a>
+    <div class="calendar-qr-label">iPhone</div>
+  </div>
+
+  <div class="calendar-qr-item">
+    <a
+      id="calendar-android-link"
+      class="calendar-qr-link"
+      href="#"
+      target="_blank"
+      rel="noopener"
+      aria-label="Open Android Google Calendar link">
+      <img id="calendar-android-qr" src="" alt="QR code for Android Google Calendar">
+    </a>
+    <div class="calendar-qr-label">Android</div>
+  </div>
+</div>
+
+
+  <a id="calendar-pc-link" class="calendar-pc-link" href="#" target="_blank" rel="noopener">
+    Click here to add to your PC calendar
+  </a>
+</section>
+
+<section class="mobile-calendar-footer">
+  <p class="mobile-calendar-heading">
+    Stay up to date and never miss an event:
+  </p>
+
+  <div class="mobile-calendar-links">
+    <a id="calendar-ios-mobile-link" class="mobile-calendar-link" href="#" target="_blank" rel="noopener">
+      Add our calendar to your iPhone
+    </a>
+
+    <br>
+    <br>
+
+    <a id="calendar-android-mobile-link" class="mobile-calendar-link" href="#" target="_blank" rel="noopener">
+      Add our calendar to your Android
+    </a>
+    <br>
+  </div>
+</section>
+
+  </main>
+
+  <div id="global-modal" class="modal-overlay" onclick="closeModal(event)" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-topbar">
+        <button class="close-icon-btn" type="button" onclick="closeModal()" aria-label="Close details">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <h2 id="modal-title" class="modal-title"></h2>
+
+        <div class="modal-row" id="row-date">
+          <div class="row-icon"><i class="far fa-clock" aria-hidden="true"></i></div>
+          <div id="modal-date" class="row-content"></div>
+        </div>
+
+        <div class="modal-row" id="row-location">
+          <div class="row-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
+          <div id="modal-location" class="row-content"></div>
+        </div>
+
+        <div class="modal-row" id="row-desc">
+          <div class="row-icon"><i class="fas fa-align-left" aria-hidden="true"></i></div>
+          <div id="modal-text" class="row-content"></div>
+        </div>
+
+        <div class="modal-row" id="row-contact">
+          <div class="row-icon"><i class="fas fa-user" aria-hidden="true"></i></div>
+          <div id="modal-contact" class="row-content"></div>
+        </div>
+
+        <section id="qr-section" class="qr-section" aria-label="Action link QR code">
+          <p class="qr-helper-top">Scan/click the QR code</p>
+          <a id="modal-qr-link" class="qr-link" href="#" target="_blank" rel="noopener">
+            <img id="modal-qr-code" src="" alt="QR code link">
+          </a>
+          <p class="qr-helper-bottom">Opens new window. Close to return here.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let dataById = {};
+    let announcements = [];
+    let calendarItems = [];
+
+    const state = {
+  activeView: "announcements",
+  announcementsPage: 0,
+  calendarPage: 0,
+  cardsPerPage: getCardsPerPage()
+};
+
+function getCardsPerPage() {
+  return window.matchMedia("(min-width: 720px)").matches ? 5 : 3;
+}
+
+window.addEventListener("resize", function() {
+  const newCount = getCardsPerPage();
+
+  if (newCount !== state.cardsPerPage) {
+    state.cardsPerPage = newCount;
+    state.announcementsPage = 0;
+    state.calendarPage = 0;
+    renderAll();
+  }
+});
+
+const announcementFillers = [
+  {
+    id: "filler-new-here",
+    type: "announcement",
+    priority: "Filler",
+    fillerActive: true,
+    title: "New Here?",
+    date: "",
+    location: "Praise Assembly",
+    description: "We are so glad you are here. We would love to help you feel welcome, answer any questions, and help you take your next step.",
+    contactName: "Praise Assembly",
+    contactEmail: "info@praiseky.org",
+    contactPhone: "",
+    ctaUrl: "",
+    ctaLabel: ""
+  },
+  {
+    id: "filler-connect-online",
+    type: "announcement",
+    priority: "Filler",
+    fillerActive: false,
+    title: "Connect Online",
+    date: "",
+    location: "",
+    description: "Stay up to date with everything happening at Praise Assembly through our website and online resources.",
+    contactName: "Praise Assembly",
+    contactEmail: "info@praiseky.org",
+    contactPhone: "",
+    ctaUrl: "",
+    ctaLabel: ""
+  },
+  {
+    id: "filler-prayer",
+    type: "announcement",
+    priority: "Filler",
+    fillerActive: true,
+    title: "Join Us in Prayer",
+    date: "",
+    location: "Praise Assembly",
+    description: "We believe in the power of prayer. If you have a prayer request, we would be honored to pray with you and stand in faith with you.",
+    contactName: "Praise Assembly",
+    contactEmail: "info@praiseky.org",
+    contactPhone: "",
+    ctaUrl: "",
+    ctaLabel: ""
+  },
+  {
+    id: "filler-serve",
+    type: "announcement",
+    priority: "Filler",
+    fillerActive: true,
+    title: "Take Your Piece of the Pie",
+    date: "",
+    location: "Praise Assembly",
+    description: "As 1 Corinthians 12 reminds us, God has placed each member in the body on purpose. There is room for you to serve at Praise Assembly. Every gift, every hand, and every willing heart matters. Take your piece of the pie and be part of what God is doing through our church.",
+    contactName: "Praise Assembly",
+    contactEmail: "info@praiseky.org",
+    contactPhone: "",
+    ctaUrl: "",
+    ctaLabel: ""
+  },
+  {
+    id: "filler-sunday-service",
+    type: "announcement",
+    priority: "Filler",
+    fillerActive: true,
+    title: "Sunday Service",
+    date: "Sundays | 11 AM",
+    location: "Praise Assembly",
+    description: "Join us every Sunday at 11 AM for worship, the Word, and fellowship as a church family. Children’s Church is available after Praise & Worship.",
+    contactName: "Praise Assembly",
+    contactEmail: "info@praiseky.org",
+    contactPhone: "",
+    ctaUrl: "",
+    ctaLabel: ""
+  }
+];
+
+function getAnnouncementFillers(needed) {
+  const priorityFillerTitle = "take your piece of the pie";
+
+  const activeFillers = announcementFillers.filter(function(card) {
+    return card.fillerActive === true;
+  });
+
+  const priorityFiller = activeFillers.find(function(card) {
+    return String(card.title || "").trim().toLowerCase() === priorityFillerTitle;
+  });
+
+  const randomFillers = activeFillers.filter(function(card) {
+    return card !== priorityFiller;
+  });
+
+  const shuffledRandomFillers = shuffleCards(randomFillers);
+
+  const orderedFillers = [];
+
+  if (priorityFiller) {
+    orderedFillers.push(priorityFiller);
+  }
+
+  orderedFillers.push.apply(orderedFillers, shuffledRandomFillers);
+
+  return orderedFillers.slice(0, needed);
+}
+
+function shuffleCards(cards) {
+  const copy = cards.slice();
+
+  for (let i = copy.length - 1; i > 0; i--) {
+    let j;
+
+    if (window.crypto && window.crypto.getRandomValues) {
+      const randomBuffer = new Uint32Array(1);
+      window.crypto.getRandomValues(randomBuffer);
+      j = randomBuffer[0] % (i + 1);
+    } else {
+      j = Math.floor(Math.random() * (i + 1));
+    }
+
+    const temp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = temp;
+  }
+
+  return copy;
+}
+
+    document.addEventListener("DOMContentLoaded", function() {
+    showLoadingState();
+    setupCalendarFooterQr();
+    loadPublicFeed();
+   });
+
+    function loadPublicFeed() {
+  window.handlePassFeed = function(feed) {
+    applyFeed(feed || {});
+  };
+
+  const oldScript = document.getElementById("pass-feed-script");
+  if (oldScript) {
+    oldScript.remove();
+  }
+
+  const script = document.createElement("script");
+  script.id = "pass-feed-script";
+
+  script.src =
+    "https://script.google.com/macros/s/AKfycby0FPnsAQwTlZ7_dz17Vrcppz60A60MQGo5i5IkbnhSBwRcuEFGoHeKeAWO3eVrc9dixA/exec" +
+    "?feed=jsonp" +
+    "&mode=iframe" +
+    "&callback=handlePassFeed" +
+    "&cb=" + Date.now();
+
+  script.onerror = function(error) {
+    showErrorState("Unable to load announcements and events.");
+    console.error(error);
+  };
+
+  document.body.appendChild(script);
+}
+
+    function applyFeed(feed) {
+      dataById = {};
+
+      const rawAnnouncements = Array.isArray(feed.announcements) ? feed.announcements : [];
+      const rawCalendar = Array.isArray(feed.calendar) ? feed.calendar : [];
+
+      announcements = rawAnnouncements
+  .map(function(item, index) {
+    return normalizeAnnouncement(item, index);
+  })
+  .filter(function(item) {
+    return item.title;
+  })
+  .filter(isAnnouncementEligibleForRotation)
+  .sort(compareAnnouncementRotationOrder);
+
+      calendarItems = rawCalendar.map(function(item, index) {
+        return normalizeCalendarItem(item, index);
+      }).filter(function(item) {
+        return item.title;
+      });
+
+      announcements.forEach(function(item) { dataById[item.id] = item; });
+      calendarItems.forEach(function(item) { dataById[item.id] = item; });
+      announcementFillers.forEach(function(item) { dataById[item.id] = item; });
+
+      state.announcementsPage = 0;
+      state.calendarPage = 0;
+      renderAll();
+    }
+
+    function normalizeAnnouncement(item, index) {
+  const baseId = firstValue(item.id, item.SID, item.eventId, item.Calendar_Event_ID, "announcement");
+  const id = "ann-" + index + "-" + baseId;
+
+  const priority = String(firstValue(item.priority, item.Priority_Level, item.Priority, "Normal"));
+  const title = firstValue(item.title, item.Announcement_Title, item.Event_Title, item.summary, "");
+
+  const date = firstValue(
+    item.Line2_Display,
+    item.nextOccurrenceDisplay,
+    item.date,
+    item.when,
+    item.dateDisplay,
+    ""
+  );
+
+  const location = firstValue(item.location, item.Location, item.locName, "");
+  const description = firstValue(item.description, item.Full_Description, item.Description, item.details, "");
+
+  const eventStartDate = firstValue(item.Event_Start_Date, item.eventStartDate, item.eventStart, item.startDate, "");
+  const eventEndDate = firstValue(item.Event_End_Date, item.eventEndDate, item.eventEnd, item.endDate, "");
+  const postDate = firstValue(item.Post_Date, item.postDate, item.Post_Start_Date, item.postStart, item.Timestamp, "");
+  const postEndDate = firstValue(item.Post_End_Date, item.postEndDate, item.postEnd, item.post_end, item.Post_End, "");
+  const isRecurring = firstValue(item.Is_Recurring, item.isRecurring, item.Recurring, "false");
+
+  return {
+    id: String(id),
+    type: "announcement",
+
+    // Modern iframe fields
+    priority: priority,
+    title: String(title),
+    date: String(date),
+    location: String(location),
+    description: String(description),
+    contactName: String(firstValue(item.contactName, item.Contact_Name, "")),
+    contactEmail: String(firstValue(item.contactEmail, item.Contact_Email, "")),
+    contactPhone: String(firstValue(item.contactPhone, item.Contact_Phone, "")),
+    ctaUrl: normalizeUrl(firstValue(item.ctaUrl, item.ctaurl, item.CTA_URL, item.CTA_Url, item.url, "")),
+    ctaLabel: String(firstValue(item.ctaLabel, item.ctalabel, item.CTA_Label, item.CTA_LABEL, "")),
+
+    // Legacy/signage-compatible fields used by shared sort logic
+    Priority_Level: priority,
+    Announcement_Title: String(title),
+    Full_Description: String(description),
+    Event_Start_Date: String(eventStartDate),
+    Event_End_Date: String(eventEndDate),
+    Post_Date: String(postDate),
+    Post_End_Date: String(postEndDate),
+    Is_Recurring: String(isRecurring),
+
+    // Lowercase aliases for flexibility
+    eventStartDate: String(eventStartDate),
+    eventEndDate: String(eventEndDate),
+    postDate: String(postDate),
+    postEndDate: String(postEndDate),
+    isRecurring: String(isRecurring)
+  };
+}
+
+    function normalizeCalendarItem(item, index) {
+      const baseId = firstValue(item.id, item.eventId, item.Calendar_Event_ID, "event");
+      const id = "event-" + index + "-" + baseId;
+      const title = firstValue(item.title, item.summary, item.Event_Title, "");
+      const dateDisplay = firstValue(item.dateDisplay, "");
+      const timeDisplay = firstValue(item.timeDisplay, item.time, "");
+      const combinedDate = dateDisplay && timeDisplay
+            ? dateDisplay + " | " + timeDisplay
+            : firstValue(item.date, dateDisplay, timeDisplay, "");
+
+      return {
+        id: String(id),
+        type: "event",
+        priority: "Normal",
+        title: String(title),
+        date: String(combinedDate),
+        location: String(firstValue(item.location, item.Location, "")),
+        description: String(firstValue(item.description, item.Description, item.details, "")),
+        contactName: String(firstValue(item.contactName, item.Contact_Name, "")),
+        contactEmail: String(firstValue(item.contactEmail, item.Contact_Email, "")),
+        contactPhone: String(firstValue(item.contactPhone, item.Contact_Phone, "")),
+        ctaUrl: String(firstValue(item.ctaUrl, item.CTA_URL, item.url, "")),
+        ctaLabel: String(firstValue(item.ctaLabel, item.CTA_Label, ""))
+      };
+    }
+
+    function firstValue() {
+      for (let i = 0; i < arguments.length; i++) {
+        const value = arguments[i];
+        if (value !== null && value !== undefined && String(value).trim() !== "") {
+          return value;
+        }
+      }
+      return "";
+    }
+
+    function normalizeUrl(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return "";
+
+  if (
+    raw.startsWith("http://") ||
+    raw.startsWith("https://") ||
+    raw.startsWith("mailto:") ||
+    raw.startsWith("tel:")
+  ) {
+    return raw;
+  }
+
+  return "https://" + raw;
+}
+
+function buildPostWindowText(postDate, postEndDate) {
+  const start = formatDisplayDate(postDate);
+  const end = formatDisplayDate(postEndDate);
+
+  if (start && end) {
+    return start + " - " + end;
+  }
+
+  if (end) {
+    return "Now through " + end;
+  }
+
+  if (start) {
+    return "Posted " + start;
+  }
+
+  return "";
+}
+
+function formatDisplayDate(value) {
+  if (!value) return "";
+
+  const d = new Date(value);
+  if (isNaN(d.getTime())) return "";
+
+  return String(d.getMonth() + 1) + "/" + String(d.getDate());
+}
+
+    function showLoadingState() {
+      document.getElementById("announcements-list").innerHTML = '<div class="empty-state">Loading announcements...</div>';
+      document.getElementById("calendar-list").innerHTML = '<div class="empty-state">Loading events...</div>';
+      document.getElementById("ann-status").innerText = "Page 1 of 1";
+      document.getElementById("cal-status").innerText = "Page 1 of 1";
+      document.getElementById("ann-prev").disabled = true;
+      document.getElementById("ann-next").disabled = true;
+      document.getElementById("cal-prev").disabled = true;
+      document.getElementById("cal-next").disabled = true;
+      renderHeader();
+      renderViewPanels();
+    }
+
+    function showErrorState(message) {
+      document.getElementById("announcements-list").innerHTML = '<div class="empty-state">' + escapeHtml(message) + '</div>';
+      document.getElementById("calendar-list").innerHTML = '<div class="empty-state">' + escapeHtml(message) + '</div>';
+      document.getElementById("ann-status").innerText = "Page 1 of 1";
+      document.getElementById("cal-status").innerText = "Page 1 of 1";
+      document.getElementById("ann-prev").disabled = true;
+      document.getElementById("ann-next").disabled = true;
+      document.getElementById("cal-prev").disabled = true;
+      document.getElementById("cal-next").disabled = true;
+    }
+
+    function compareAnnouncementRotationOrder(a, b) {
+  // 1. High priority first.
+  const pA = getPriorityScore(a.Priority_Level);
+  const pB = getPriorityScore(b.Priority_Level);
+
+  if (pA !== pB) {
+    return pB - pA;
+  }
+
+  const aInfo = getAnnouncementRotationInfo(a);
+  const bInfo = getAnnouncementRotationInfo(b);
+
+  // 2. Event announcements with Event_Start_Date within the next 7 days,
+  // closest Event_Start_Date first.
+  if (aInfo.isNearEvent !== bInfo.isNearEvent) {
+    return aInfo.isNearEvent ? -1 : 1;
+  }
+
+  if (aInfo.isNearEvent && bInfo.isNearEvent && aInfo.eventStartMs !== bInfo.eventStartMs) {
+    return aInfo.eventStartMs - bInfo.eventStartMs;
+  }
+
+  // 3. Recurring announcements whose original Event_End_Date has passed.
+  // They remain eligible but do not get near-event priority.
+  if (aInfo.isRecurringPastEvent !== bInfo.isRecurringPastEvent) {
+    return aInfo.isRecurringPastEvent ? -1 : 1;
+  }
+
+  // 4. Announcements with Post_End_Date come before announcements without one.
+  // Nearest Post_End_Date receives priority.
+  if (aInfo.hasPostEnd !== bInfo.hasPostEnd) {
+    return aInfo.hasPostEnd ? -1 : 1;
+  }
+
+  if (aInfo.hasPostEnd && bInfo.hasPostEnd && aInfo.postEndMs !== bInfo.postEndMs) {
+    return aInfo.postEndMs - bInfo.postEndMs;
+  }
+
+  // 5. Final tie-breaker: newest Post_Date first.
+  return bInfo.postDateMs - aInfo.postDateMs;
+}
+
+function isAnnouncementEligibleForRotation(item) {
+  const today = getTodayDateOnly();
+
+  const postEnd = parsePassDateOnly(getAnnouncementField(item, [
+    "Post_End_Date",
+    "postEndDate",
+    "postEnd",
+    "post_end",
+    "Post_End"
+  ]));
+
+  const eventEnd = parsePassDateOnly(getAnnouncementField(item, [
+    "Event_End_Date",
+    "eventEndDate",
+    "eventEnd",
+    "endDate",
+    "Event_End"
+  ]));
+
+  const isRecurring = isTruthy(getAnnouncementField(item, [
+    "Is_Recurring",
+    "isRecurring",
+    "Recurring"
+  ]));
+
+  // If Post_End_Date has passed, never include it.
+  if (postEnd && postEnd < today) {
+    return false;
+  }
+
+  // If non-recurring Event_End_Date has passed, do not include it.
+  // Recurring events are the exception and stay eligible.
+  if (eventEnd && eventEnd < today && !isRecurring) {
+    return false;
+  }
+
+  return true;
+}
+
+function getAnnouncementRotationInfo(item) {
+  const today = getTodayDateOnly();
+
+  const windowEnd = new Date(today);
+  windowEnd.setDate(windowEnd.getDate() + 7);
+
+  const eventStart = parsePassDateOnly(getAnnouncementField(item, [
+    "Event_Start_Date",
+    "eventStartDate",
+    "eventStart",
+    "startDate",
+    "Event_Start"
+  ]));
+
+  const eventEnd = parsePassDateOnly(getAnnouncementField(item, [
+    "Event_End_Date",
+    "eventEndDate",
+    "eventEnd",
+    "endDate",
+    "Event_End"
+  ]));
+
+  const postEnd = parsePassDateOnly(getAnnouncementField(item, [
+    "Post_End_Date",
+    "postEndDate",
+    "postEnd",
+    "post_end",
+    "Post_End"
+  ]));
+
+  const postDate = parsePassDateOnly(getAnnouncementField(item, [
+    "Post_Date",
+    "postDate",
+    "Post_Start_Date",
+    "postStart",
+    "Timestamp"
+  ]));
+
+  const isRecurring = isTruthy(getAnnouncementField(item, [
+    "Is_Recurring",
+    "isRecurring",
+    "Recurring"
+  ]));
+
+  const isRecurringPastEvent = Boolean(isRecurring && eventEnd && eventEnd < today);
+
+  const isNearEvent = Boolean(
+    eventStart &&
+    eventStart >= today &&
+    eventStart <= windowEnd &&
+    !isRecurringPastEvent
+  );
+
+  return {
+    isNearEvent: isNearEvent,
+    eventStartMs: eventStart ? eventStart.getTime() : Number.POSITIVE_INFINITY,
+
+    isRecurringPastEvent: isRecurringPastEvent,
+
+    hasPostEnd: Boolean(postEnd),
+    postEndMs: postEnd ? postEnd.getTime() : Number.POSITIVE_INFINITY,
+
+    postDateMs: postDate ? postDate.getTime() : 0
+  };
+}
+
+function getAnnouncementField(item, names) {
+  if (!item) return "";
+
+  for (const name of names) {
+    if (Object.prototype.hasOwnProperty.call(item, name)) {
+      const value = item[name];
+
+      if (value !== null && value !== undefined && String(value).trim() !== "") {
+        return value;
+      }
+    }
+  }
+
+  return "";
+}
+
+function getPriorityScore(p) {
+  const s = String(p || "").toLowerCase();
+
+  if (s.includes("high")) {
+    return 2;
+  }
+
+  return 1;
+}
+
+function isTruthy(value) {
+  const normalized = String(value || "").trim().toLowerCase();
+  return normalized === "true" || normalized === "yes" || normalized === "1";
+}
+
+function getTodayDateOnly() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return today;
+}
+
+function parsePassDateOnly(value) {
+  if (!value) return null;
+
+  if (value instanceof Date && !isNaN(value)) {
+    return new Date(value.getFullYear(), value.getMonth(), value.getDate());
+  }
+
+  const raw = String(value).trim();
+  if (!raw) return null;
+
+  // Handles yyyy-mm-dd and yyyy-mm-ddTHH:mm:ss safely as local date.
+  const isoMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (isoMatch) {
+    return new Date(
+      Number(isoMatch[1]),
+      Number(isoMatch[2]) - 1,
+      Number(isoMatch[3])
+    );
+  }
+
+  const parsed = new Date(raw);
+  if (isNaN(parsed)) return null;
+
+  return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+}
+
+    function renderAll() {
+      renderHeader();
+      renderViewPanels();
+      renderList("announcements", announcements, state.announcementsPage);
+      renderList("calendar", calendarItems, state.calendarPage);
+    }
+
+    function renderHeader() {
+      const title = document.getElementById("view-title");
+      const helper = document.getElementById("view-helper");
+      const switchBtn = document.getElementById("view-switch");
+
+      if (state.activeView === "announcements") {
+        title.innerText = "Announcements";
+        helper.innerText = "Stay up to date with what is happening.";
+        switchBtn.innerHTML = 'Click for Event Calendar <i class="fas fa-arrow-right" aria-hidden="true"></i>';
+      } else {
+        title.innerText = "Event Calendar";
+        helper.innerText = "See upcoming services and church events.";
+        switchBtn.innerHTML = 'Click for Announcements <i class="fas fa-arrow-right" aria-hidden="true"></i>';
+      }
+    }
+
+    function renderViewPanels() {
+  document.getElementById("announcements-panel").classList.toggle("active", state.activeView === "announcements");
+  document.getElementById("calendar-panel").classList.toggle("active", state.activeView === "calendar");
+
+  const desktopCalendarFooter = document.querySelector(".desktop-calendar-footer");
+  if (desktopCalendarFooter) {
+    desktopCalendarFooter.classList.toggle("visible", state.activeView === "calendar");
+  }
+
+  const mobileCalendarFooter = document.querySelector(".mobile-calendar-footer");
+  if (mobileCalendarFooter) {
+    mobileCalendarFooter.classList.toggle("visible", state.activeView === "calendar");
+  }
+}
+
+    function renderList(kind, items, currentPage) {
+      const list = document.getElementById(kind === "announcements" ? "announcements-list" : "calendar-list");
+      const status = document.getElementById(kind === "announcements" ? "ann-status" : "cal-status");
+      const prev = document.getElementById(kind === "announcements" ? "ann-prev" : "cal-prev");
+      const next = document.getElementById(kind === "announcements" ? "ann-next" : "cal-next");
+
+      if (!items.length) {
+        list.innerHTML = '<div class="empty-state">No ' + (kind === "announcements" ? "announcements" : "events") + ' are available at this time.</div>';
+        status.innerText = "Page 1 of 1";
+        prev.disabled = true;
+        next.disabled = true;
+        return;
+      }
+
+      const totalPages = Math.max(1, Math.ceil(items.length / state.cardsPerPage));
+      const safePage = Math.min(Math.max(currentPage, 0), totalPages - 1);
+      const start = safePage * state.cardsPerPage;
+      let visibleItems = items.slice(start, start + state.cardsPerPage);
+
+      if (
+  kind === "announcements" &&
+  visibleItems.length < state.cardsPerPage
+) {
+  const needed = state.cardsPerPage - visibleItems.length;
+  visibleItems = visibleItems.concat(getAnnouncementFillers(needed));
+}
+
+      list.innerHTML = visibleItems.map(renderCard).join("");
+      status.innerText = "Page " + (safePage + 1) + " of " + totalPages;
+      prev.disabled = safePage === 0;
+      next.disabled = safePage >= totalPages - 1;
+
+      if (kind === "announcements") state.announcementsPage = safePage;
+      if (kind === "calendar") state.calendarPage = safePage;
+    }
+
+    function renderCard(item) {
+      if (item.type === "event") {
+        const dateParts = parseEventDateParts(item.date);
+        return '<button class="card event-card" type="button" onclick="openModal(\'' + escapeAttr(item.id) + '\')">' +
+          '<span class="card-rail" aria-hidden="true"></span><span class="event-date-box" aria-hidden="true"><span class="event-month">' + escapeHtml(dateParts.month) + '</span><span class="event-day">' + escapeHtml(dateParts.day) + '</span></span>' +
+          '<span class="event-info"><span class="event-title">' + escapeHtml(item.title) + '</span><span class="event-time">' + escapeHtml(dateParts.time) + '</span></span>' +
+          '</button>';
+      }
+
+      const priority = String(item.priority || "").toLowerCase();
+      const isHigh = priority === "high" || priority === "high priority";
+      const isImportant = priority === "important";
+      const isFiller = priority === "filler";
+      const cardClass = isFiller ? "filler" : isHigh ? "high" : isImportant ? "important" : "normal";
+      const pill = isHigh ? '<span class="priority-pill">High</span>' : "";
+      const meta = item.date ? '<p class="card-meta">' + escapeHtml(item.date) + '</p>' : "";
+
+      return '<button class="card ' + cardClass + '" type="button" onclick="openModal(\'' + escapeAttr(item.id) + '\')">' +
+        '<span class="card-rail" aria-hidden="true"></span><span class="card-body"><span class="card-title-row"><span class="card-title">' + escapeHtml(item.title) + '</span>' + pill + '</span>' + meta + '<span class="card-affordance">Tap for details</span></span></button>';
+    }
+
+    function parseEventDateParts(dateText) {
+      const raw = String(dateText || "").trim();
+      const parts = raw.split("|");
+      const datePart = String(parts[0] || "").trim();
+      const timePart = String(parts.slice(1).join("|") || "").trim();
+      const tokens = datePart.replaceAll(",", "").split(" ").filter(Boolean);
+      let month = tokens.length >= 2 ? tokens[tokens.length - 2] : "";
+      let day = tokens.length >= 1 ? tokens[tokens.length - 1] : "";
+      month = month.substring(0, 3).toUpperCase();
+      day = onlyDigits(day) || day;
+      return { month: month || "TBD", day: day || "", time: timePart || raw || "Tap for details" };
+    }
+
+    function onlyDigits(value) {
+      return String(value || "").split("").filter(function(ch) { return ch >= "0" && ch <= "9"; }).join("");
+    }
+
+    function switchView() {
+      state.activeView = state.activeView === "announcements" ? "calendar" : "announcements";
+      renderAll();
+    }
+
+    function changePage(kind, direction) {
+      if (kind === "announcements") {
+        state.announcementsPage += direction;
+        renderList("announcements", announcements, state.announcementsPage);
+      } else {
+        state.calendarPage += direction;
+        renderList("calendar", calendarItems, state.calendarPage);
+      }
+    }
+
+    function openModal(id) {
+      const data = dataById[id];
+      if (!data) return;
+      document.getElementById("modal-title").innerText = data.title || "";
+      updateRow("row-date", "modal-date", data.date || "");
+      updateRow("row-location", "modal-location", data.location || "");
+      updateRow("row-desc", "modal-text", data.description || "");
+      updateContactRow(data);
+      updateQrSection(data);
+      document.getElementById("global-modal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(event) {
+      if (!event || event.target.id === "global-modal") {
+        document.getElementById("global-modal").classList.remove("open");
+        document.body.style.overflow = "auto";
+      }
+    }
+
+    function updateRow(rowId, contentId, value) {
+      const row = document.getElementById(rowId);
+      const content = document.getElementById(contentId);
+      if (value && String(value).trim() !== "") {
+        content.innerText = value;
+        row.classList.add("visible");
+      } else {
+        content.innerText = "";
+        row.classList.remove("visible");
+      }
+    }
+
+    function updateContactRow(data) {
+      const parts = [];
+      if (data.contactName) parts.push("<strong>" + escapeHtml(data.contactName) + "</strong>");
+      if (data.contactEmail) parts.push(escapeHtml(data.contactEmail));
+      if (data.contactPhone) parts.push(escapeHtml(data.contactPhone));
+      const row = document.getElementById("row-contact");
+      const content = document.getElementById("modal-contact");
+      if (parts.length) {
+        content.innerHTML = parts.join("<br>");
+        row.classList.add("visible");
+      } else {
+        content.innerHTML = "";
+        row.classList.remove("visible");
+      }
+    }
+
+    function updateQrSection(data) {
+      const section = document.getElementById("qr-section");
+      const link = document.getElementById("modal-qr-link");
+      const img = document.getElementById("modal-qr-code");
+      const url = data.ctaUrl ? String(data.ctaUrl).trim() : "";
+      if (url) {
+        const encodedUrl = encodeURIComponent(url);
+        link.href = url;
+        link.setAttribute("aria-label", data.ctaLabel ? data.ctaLabel : "Open link in new window");
+        img.src = "https://quickchart.io/qr?text=" + encodedUrl + "&dark=182D90&light=F9F7F2&size=220";
+        img.alt = data.ctaLabel ? "QR code for " + data.ctaLabel : "QR code link";
+        section.classList.add("visible");
+      } else {
+        link.href = "#";
+        link.removeAttribute("aria-label");
+        img.src = "";
+        img.alt = "QR code link";
+        section.classList.remove("visible");
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value || "").split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;").split("'").join("&#039;");
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value).split("`").join("&#096;");
+    }
+
+    function setupCalendarFooterQr() {
+  const calendarId =
+    "c_c1e1a9fe9f40cdec0051bf0513ce539a96052f626ab4f683e0757d0d66c705ca@group.calendar.google.com";
+
+  const encodedCalendarId = encodeURIComponent(calendarId);
+
+  const icsHttpsUrl =
+    "https://calendar.google.com/calendar/ical/" +
+    encodedCalendarId +
+    "/public/basic.ics";
+
+  const iosWebcalUrl =
+    "webcal://calendar.google.com/calendar/ical/" +
+    encodedCalendarId +
+    "/public/basic.ics";
+
+  // Best Android option: use Google Calendar's native add/import link.
+  // If Google gives you a different official/native URL, paste it here.
+  const androidGoogleCalendarUrl =
+    "https://calendar.google.com/calendar/u/0/r?cid=" +
+    encodeURIComponent(icsHttpsUrl);
+
+  const pcCalendarUrl = icsHttpsUrl;
+
+  setQrImage("calendar-ios-qr", iosWebcalUrl);
+setQrImage("calendar-android-qr", androidGoogleCalendarUrl);
+
+setQrLink("calendar-ios-link", iosWebcalUrl);
+setQrLink("calendar-android-link", androidGoogleCalendarUrl);
+
+const pcLink = document.getElementById("calendar-pc-link");
+if (pcLink) {
+  pcLink.href = pcCalendarUrl;
+}
+
+setQrLink("calendar-ios-mobile-link", iosWebcalUrl);
+setQrLink("calendar-android-mobile-link", androidGoogleCalendarUrl);
+}
+
+function setQrImage(imgId, targetUrl) {
+  const img = document.getElementById(imgId);
+  if (!img) return;
+
+  img.src =
+    "https://quickchart.io/qr?text=" +
+    encodeURIComponent(targetUrl) +
+    "&dark=182D90&light=F9F7F2&size=420";
+}
+
+function setQrLink(linkId, targetUrl) {
+  const link = document.getElementById(linkId);
+  if (!link) return;
+
+  link.href = targetUrl;
+}
+  </script>
 </body>
 </html>
