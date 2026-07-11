@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Praise Assembly Events</title>
+  <title>Praise Assembly Announcements & Events</title>
 
   <style>
     html,
@@ -32,7 +32,7 @@
 <body>
   <iframe
     src="https://script.google.com/macros/s/AKfycby0FPnsAQwTlZ7_dz17Vrcppz60A60MQGo5i5IkbnhSBwRcuEFGoHeKeAWO3eVrc9dixA/exec?page=iframe"
-    title="Praise Assembly Announcements and Events"
+    title="Praise Assembly Announcements & Events"
     allowfullscreen>
   </iframe>
 </body>
