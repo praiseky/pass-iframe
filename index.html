@@ -1614,17 +1614,26 @@ function parsePassDateOnly(value) {
     }
 
     function parseEventDateParts(dateText) {
-      const raw = String(dateText || "").trim();
-      const parts = raw.split("|");
-      const datePart = String(parts[0] || "").trim();
-      const timePart = String(parts.slice(1).join("|") || "").trim();
-      const tokens = datePart.replaceAll(",", "").split(" ").filter(Boolean);
-      let month = tokens.length >= 2 ? tokens[tokens.length - 2] : "";
-      let day = tokens.length >= 1 ? tokens[tokens.length - 1] : "";
-      month = month.substring(0, 3).toUpperCase();
-      day = onlyDigits(day) || day;
-      return { month: month || "TBD", day: day || "", time: timePart || raw || "Tap for details" };
-    }
+  const raw = String(dateText || "").trim();
+  const parts = raw.split("|");
+  const datePart = String(parts[0] || "").trim();
+  const timePart = String(parts.slice(1).join("|") || "").trim();
+
+  // Android/WebView-safe replacement for replaceAll()
+  const tokens = datePart.replace(/,/g, "").split(" ").filter(Boolean);
+
+  let month = tokens.length >= 2 ? tokens[tokens.length - 2] : "";
+  let day = tokens.length >= 1 ? tokens[tokens.length - 1] : "";
+
+  month = month.substring(0, 3).toUpperCase();
+  day = onlyDigits(day) || day;
+
+  return {
+    month: month || "TBD",
+    day: day || "",
+    time: timePart || raw || "Tap for details"
+  };
+}
 
     function onlyDigits(value) {
       return String(value || "").split("").filter(function(ch) { return ch >= "0" && ch <= "9"; }).join("");
