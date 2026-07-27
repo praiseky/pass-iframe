@@ -1086,8 +1086,17 @@ function shuffleCards(cards) {
    });
 
     function loadPublicFeed() {
+  let feedLoaded = false;
+
   window.handlePassFeed = function(feed) {
-    applyFeed(feed || {});
+    feedLoaded = true;
+
+    try {
+      applyFeed(feed || {});
+    } catch (err) {
+      showErrorState("Feed loaded, but this device could not display it: " + err.message);
+      console.error("PASS display error:", err);
+    }
   };
 
   const oldScript = document.getElementById("pass-feed-script");
@@ -1106,11 +1115,18 @@ function shuffleCards(cards) {
     "&cb=" + Date.now();
 
   script.onerror = function(error) {
-    showErrorState("Unable to load announcements and events.");
-    console.error(error);
+    showErrorState("The PASS feed could not load on this device.");
+    console.error("PASS JSONP load error:", error);
   };
 
   document.body.appendChild(script);
+
+  setTimeout(function() {
+    if (!feedLoaded) {
+      showErrorState("The PASS feed did not respond on this device. Please refresh the page.");
+      console.error("PASS JSONP timeout:", script.src);
+    }
+  }, 10000);
 }
 
     function applyFeed(feed) {
